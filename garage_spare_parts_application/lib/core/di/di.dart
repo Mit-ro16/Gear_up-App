@@ -164,6 +164,8 @@ di.registerLazySingleton<StaffRepository>(
 
 di.registerLazySingleton(() => GetAllStaffUsecase(di()));
 di.registerLazySingleton(() => SearchStaffUsecase(di()));
+
+// TODO(Mitali): `AddStaffUsecase` is not used in any bloc
 di.registerLazySingleton(() => AddStaffUsecase(di())); 
 
 

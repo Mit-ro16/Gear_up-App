@@ -26,6 +26,7 @@ class _CentralOfficerHomeScreenState extends State<CentralOfficerHomeScreen> {
 
   Future<void> _loadFactoryId() async {
     factoryId = await SharedPrefs.getFactoryId();
+    // TODO(Mitali): dont setstate if using bloc
     setState(() {});
   }
 
@@ -44,6 +45,7 @@ class _CentralOfficerHomeScreenState extends State<CentralOfficerHomeScreen> {
         elevation: 0,
         backgroundColor: Colors.white,
         title: const Text(
+          // TODO(Mitali): use string constants for text in the app. and make 
           'Central Officer Dashboard',
           style: TextStyle(
             fontWeight: FontWeight.bold,

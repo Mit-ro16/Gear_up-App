@@ -8,6 +8,7 @@ class AddStaffUsecase {
   final StaffRepository repository;
 
   Future<Either<Failure, String>> call({
+    // TODO(Mitali): create a model if there are so many parameters.
     required String fullName,
     required String email,
     required String userCity,

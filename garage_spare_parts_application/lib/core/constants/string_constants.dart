@@ -64,3 +64,10 @@ class StringConstants {
   static const String message = "message";
   static const String factoryCreated="Factory created";
 }
+
+
+// TODO(Mitali): create such constants file for the below types too
+// - assets constants
+// - navigation constants
+// - textstyle constants
+// - color constants

@@ -19,7 +19,7 @@ class SigninBloc extends Bloc<SigninEvent, SigninState> {
           emit(SigninFailure(failure.message));
         },
         (entity) async {
-        
+        // TODO(Mitali): mke sure the user login session is persisted and doesnt reset on app restart.
           await SharedPrefs.saveToken(entity.accessToken);
           await SharedPrefs.saveRefreshToken(entity.refreshToken);
           await SharedPrefs.saveRole(entity.role);

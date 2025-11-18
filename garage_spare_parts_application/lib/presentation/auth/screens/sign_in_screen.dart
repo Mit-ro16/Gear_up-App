@@ -33,7 +33,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(SnackBar(content: Text("Welcome back, $userName!")));
-
+            //TODO(Mitali): Use enum classes provided by dart for filters/roles etc.
             switch (role) {
               case "OWNER":
                 context.go('/owner/dashboard');

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:garage_spare_parts_application/domain/entity/factory_entity.dart';
 import 'package:garage_spare_parts_application/presentation/factories/bloc/factories_bloc/factory_bloc.dart';
-import 'package:garage_spare_parts_application/presentation/factories/bloc/factories_bloc/factory_state.dart';
 import 'package:garage_spare_parts_application/presentation/factories/bloc/factories_bloc/factory_event.dart';
+import 'package:garage_spare_parts_application/presentation/factories/bloc/factories_bloc/factory_state.dart';
 
 class AddFactoryForm extends StatefulWidget {
   const AddFactoryForm({super.key});
@@ -121,6 +121,7 @@ class _AddFactoryFormState extends State<AddFactoryForm> {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         filled: true,
+        // TODO(Mitali): multiple sources of truth for colors.
         fillColor: const Color.fromARGB(255, 3, 53, 97),
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.white),
