@@ -39,7 +39,12 @@ class _AddStaffFormState extends State<AddStaffForm> {
   Future<void> _addStaff() async {
     if (!_formKey.currentState!.validate()) return;
 
+
+ // TODO(Mitali): use bloc for changing these variable. maintain this state in the bloc.
     setState(() => isLoading = true);
+
+
+    // TODO(Mitali): `AddStaffUsecase` should be called in the bloc. not here directly. 
     final addStaffUsecase = di<AddStaffUsecase>();
 
     final result = await addStaffUsecase.call(

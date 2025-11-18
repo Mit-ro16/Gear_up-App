@@ -19,6 +19,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // TODO(Mitali): for better understanding and readability of the code, it is better to use the blocproviders in the inner files
+    // instead of using it in the main file.
+    // in main we will keep anything that impacts the full app, like the router, the theme, the locale, etc.
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => di<SigninBloc>()),
@@ -37,4 +41,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
