@@ -11,8 +11,17 @@ class SearchStaffEvent extends StaffEvent {
   SearchStaffEvent(this.query, this.role);
 }
 
-
 class DeleteStaffEvent extends StaffEvent {
   final int id;
   DeleteStaffEvent(this.id);
 }
+
+class UpdateStaffEvent extends StaffEvent {
+  final int id;
+  final Map<String, dynamic> body;
+
+  UpdateStaffEvent(this.id, this.body);
+}
+
+
+

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 class EditProfileScreen extends StatelessWidget {
-  final String name;
-  final String address;
 
   const EditProfileScreen({
     super.key,
     required this.name,
     required this.address,
   });
+  final String name;
+  final String address;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class EditProfileScreen extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                // TODO: connect with update-profile API
+                
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text("Profile updated successfully")),

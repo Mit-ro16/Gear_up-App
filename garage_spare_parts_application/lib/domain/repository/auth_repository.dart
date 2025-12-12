@@ -19,4 +19,8 @@ abstract class AuthRepository {
     String password,
     String confirmPassword,
   );
+
+  
+  Future<Either<Failure, String>> logout();
+
 }

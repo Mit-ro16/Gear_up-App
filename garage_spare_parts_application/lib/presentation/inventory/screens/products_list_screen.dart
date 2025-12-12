@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/widgets/products_widgets/products_card.dart';
+import 'package:garage_spare_parts_application/presentation/tools/widgets/products_widgets/products_card.dart';
 import 'package:get_it/get_it.dart';
 
 import 'package:garage_spare_parts_application/presentation/inventory/blocs/products_bloc/product_bloc.dart';

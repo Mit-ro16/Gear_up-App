@@ -1,21 +1,4 @@
 class ToolModel {
-  final String id;
-  final String toolName;
-  final String toolCategory;
-  final String toolType;
-  final String toolNature;
-  final String factoryName;
-  final int quantity;
-
-  ToolModel({
-    required this.id,
-    required this.toolName,
-    required this.toolCategory,
-    required this.toolType,
-    required this.toolNature,
-    required this.factoryName,
-    required this.quantity,
-  });
 
   factory ToolModel.fromJson(Map<String, dynamic> json) {
     return ToolModel(
@@ -28,4 +11,21 @@ class ToolModel {
       quantity: json["quantity"] ?? 0,
     );
   }
+
+  ToolModel({
+    required this.id,
+    required this.toolName,
+    required this.toolCategory,
+    required this.toolType,
+    required this.toolNature,
+    required this.factoryName,
+    required this.quantity,
+  });
+  final String id;
+  final String toolName;
+  final String toolCategory;
+  final String toolType;
+  final String toolNature;
+  final String factoryName;
+  final int quantity;
 }

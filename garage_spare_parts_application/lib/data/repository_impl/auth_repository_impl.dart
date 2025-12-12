@@ -86,4 +86,19 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     });
   }
+
+  @override
+Future<Either<Failure, String>> logout() async {
+  try {
+    final result = await remote.logout();
+
+    return result.fold(
+      (failure) => Left(failure),
+      (message) => Right(message),
+    );
+  } catch (e) {
+    return Left(Failure(message: e.toString()));
+  }
+}
+
 }

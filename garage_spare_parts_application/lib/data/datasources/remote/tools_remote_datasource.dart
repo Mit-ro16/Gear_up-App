@@ -8,27 +8,30 @@ abstract class ToolRemoteDataSource {
   Future<Either<Failure, List<ToolModel>>> getAllTools();
   Future<Either<Failure, String>> deleteTool();
   Future<Either<Failure, String>> updateTool(Map<String, dynamic> body);
-  Future<Either<Failure, List<ToolModel>>> searchTools(String query, int factoryId);
+  Future<Either<Failure, List<ToolModel>>> searchTools(
+    String query,
+    int factoryId,
+  );
   Future<Either<Failure, String>> addTool(Map<String, dynamic> body);
 }
 
 class ToolRemoteDataSourceImpl implements ToolRemoteDataSource {
-
   ToolRemoteDataSourceImpl(this.dioClient);
   final DioClient dioClient;
-
 
   @override
   Future<Either<Failure, List<ToolModel>>> getAllTools() async {
     final response = await dioClient.getRequest(
-     ApiConstants.getAllTools,
+      ApiConstants.getAllTools,
       query: {},
     );
 
     return response.fold((failure) => Left(failure), (data) {
       if (data is List) {
         return Right(
-          data.map((e) => ToolModel.fromJson(Map<String, dynamic>.from(e))).toList(),
+          data
+              .map((e) => ToolModel.fromJson(Map<String, dynamic>.from(e)))
+              .toList(),
         );
       }
 
@@ -44,31 +47,24 @@ class ToolRemoteDataSourceImpl implements ToolRemoteDataSource {
     });
   }
 
- 
   @override
   Future<Either<Failure, String>> deleteTool() async {
-    final result = await dioClient.deleteRequest(ApiConstants.deleteTools);
+    final result = await dioClient.deleteRequest("/api/tools/delete/$id");
 
-    return result.fold(
-      (failure) => Left(failure),
-      (data) {
-        if (data is Map && data["message"] != null) {
-          return Right(data["message"]);
-        }
-        if (data is String) return Right(data);
+    return result.fold((failure) => Left(failure), (data) {
+      if (data is Map && data["message"] != null) {
+        return Right(data["message"]);
+      }
+      if (data is String) return Right(data);
 
-        return const Right("Tool deleted");
-      },
-    );
+      return const Right("Tool deleted");
+    });
   }
 
-  
   @override
   Future<Either<Failure, String>> updateTool(Map<String, dynamic> body) async {
-   
-
     final response = await dioClient.putRequest(
-     ApiConstants.updateTools,
+      "/api/tools/update/$id",
       data: body,
     );
 
@@ -78,7 +74,6 @@ class ToolRemoteDataSourceImpl implements ToolRemoteDataSource {
     );
   }
 
-  
   @override
   Future<Either<Failure, List<ToolModel>>> searchTools(
     String query,
@@ -86,16 +81,15 @@ class ToolRemoteDataSourceImpl implements ToolRemoteDataSource {
   ) async {
     final response = await dioClient.getRequest(
       ApiConstants.searchTools,
-      query: {
-        "name": query,
-        "factoryId": factoryId,
-      },
+      query: {"name": query, "factoryId": factoryId},
     );
 
     return response.fold((failure) => Left(failure), (data) {
       if (data is List) {
         return Right(
-          data.map((e) => ToolModel.fromJson(Map<String, dynamic>.from(e))).toList(),
+          data
+              .map((e) => ToolModel.fromJson(Map<String, dynamic>.from(e)))
+              .toList(),
         );
       }
 
@@ -103,7 +97,6 @@ class ToolRemoteDataSourceImpl implements ToolRemoteDataSource {
     });
   }
 
-  
   @override
   Future<Either<Failure, String>> addTool(Map<String, dynamic> body) async {
     final response = await dioClient.postRequest(

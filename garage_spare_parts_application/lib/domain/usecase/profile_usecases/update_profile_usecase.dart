@@ -1,26 +1,27 @@
-import 'package:garage_spare_parts_application/data/model/user_model.dart';
-import 'package:garage_spare_parts_application/domain/repository/user_reporitory.dart';
+import 'dart:io';
+import 'package:dartz/dartz.dart';
+import 'package:garage_spare_parts_application/core/network/failure.dart';
+import 'package:garage_spare_parts_application/domain/repository/profile_repository.dart';
 
 class UpdateProfileUsecase {
-  final UserRepository repository;
-
+  final ProfileRepository repository;
   UpdateProfileUsecase(this.repository);
 
-  Future<UserModel> call({
+  Future<Either<Failure, String>> call({
     required int id,
     required String fullName,
     required String email,
-    required String password,
+    required File profileImage,
     required String address,
-    required String profileImageURL,
-  }) async {
-    return await repository.updateProfile(
+    required String password,
+  }) {
+    return repository.updateProfile(
       id: id,
       fullName: fullName,
       email: email,
-      password: password,
+      profileImage: profileImage,
       address: address,
-      profileImageURL: profileImageURL,
+      password: password,
     );
   }
 }

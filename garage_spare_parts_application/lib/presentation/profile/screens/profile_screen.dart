@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:garage_spare_parts_application/data/model/user_model.dart';
+import 'package:garage_spare_parts_application/domain/usecase/profile_usecases/logout_usecase.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:garage_spare_parts_application/core/di/di.dart';
 import 'package:garage_spare_parts_application/domain/usecase/profile_usecases/update_profile_usecase.dart';
@@ -33,7 +35,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-  
   Future<void> pickImage() async {
     final picker = ImagePicker();
     final XFile? file = await picker.pickImage(source: ImageSource.gallery);
@@ -50,29 +51,53 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-  
   Future<void> _updateProfileImage() async {
-    if (user == null || profileImage == null) return;
+    if (profileImage == null || user == null) return;
 
-    final updateProfileUsecase = di<UpdateProfileUsecase>();
+    final usecase = di<UpdateProfileUsecase>();
 
-    try {
-      await updateProfileUsecase.call(
-        id: user!.id,
-        fullName: user!.fullName,
-        email: user!.email,
-        password: user!.password,
-        address: user!.address,
-        profileImageURL: profileImage!.path, 
-      );
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Profile image updated successfully")),
-      );
-    } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Error: ${e.toString()}")));
-    }
+    final result = await usecase.call(
+      id: user!.id,
+      fullName: user!.fullName,
+      email: user!.email,
+      profileImage: profileImage!,
+      address: user!.address,
+      password: user!.password,
+    );
+
+    result.fold(
+      (failure) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Error: ${failure.message}")));
+      },
+      (message) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(message)));
+      },
+    );
+  }
+
+  Future<bool> _logoutUser() async {
+    final logoutUsecase = di<LogoutUsecase>();
+
+    final result = await logoutUsecase.call();
+
+    return result.fold(
+      (failure) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Error: ${failure.message}")));
+        return false;
+      },
+      (message) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(message)));
+        return true;
+      },
+    );
   }
 
   @override
@@ -108,7 +133,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            
             Center(
               child: Stack(
                 children: [
@@ -131,7 +155,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         : null,
                   ),
 
-                  
                   Positioned(
                     bottom: 0,
                     right: 0,
@@ -157,15 +180,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: 20),
 
-            
             _buildInfoCard(title: "Name", value: user!.fullName),
             const SizedBox(height: 12),
 
-            
             _buildInfoCard(title: "Email", value: user!.email),
             const SizedBox(height: 12),
 
-            
             _buildInfoCard(title: "Address", value: user!.address),
             const SizedBox(height: 20),
 
@@ -216,7 +236,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 );
 
-                
                 if (result == true) {
                   _fetchProfile();
                 }
@@ -227,39 +246,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             _buildButton(
               context,
-              label: "Delete Account",
+              label: "Logout",
               color: Colors.red,
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (_) => AlertDialog(
-                    title: const Text("Confirm Delete"),
-                    content: const Text(
-                      "Are you sure you want to delete your account?",
-                    ),
-                    actions: [
-                      TextButton(
-                        child: const Text("Cancel"),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                          Navigator.pop(context);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Account deleted successfully"),
-                            ),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red,
-                        ),
-                        child: const Text("Delete"),
-                      ),
-                    ],
-                  ),
-                );
+              onTap: () async {
+                final success = await _logoutUser();
+                if (success && mounted) {
+                  context.go('/');
+                }
               },
             ),
           ],
@@ -268,7 +261,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  
   Widget _buildInfoCard({required String title, required String value}) {
     return Container(
       width: double.infinity,
@@ -298,7 +290,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  
   Widget _buildButton(
     BuildContext context, {
     required String label,

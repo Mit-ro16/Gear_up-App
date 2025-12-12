@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/tools_bloc/tools_bloc.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/tools_bloc/tools_event.dart';
+import 'package:garage_spare_parts_application/presentation/tools/tools_bloc/tools_bloc.dart';
+import 'package:garage_spare_parts_application/presentation/tools/tools_bloc/tools_event.dart';
 
 class AddToolScreen extends StatefulWidget {
   const AddToolScreen({super.key, required this.factoryId});

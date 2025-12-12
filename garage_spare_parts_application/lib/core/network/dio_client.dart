@@ -6,7 +6,6 @@ import 'package:garage_spare_parts_application/core/network/error_handler.dart';
 import 'package:garage_spare_parts_application/core/network/failure.dart';
 
 class DioClient {
-
   DioClient()
     : dio = Dio(
         BaseOptions(

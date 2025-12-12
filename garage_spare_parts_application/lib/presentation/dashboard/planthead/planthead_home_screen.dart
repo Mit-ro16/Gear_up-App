@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:garage_spare_parts_application/presentation/profile/screens/profile_screen.dart';
 import 'package:garage_spare_parts_application/presentation/employees/chief_supervisor_list_screen.dart';
 import 'package:garage_spare_parts_application/presentation/employees/workers_list_screen.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/screens/tools_list_screen.dart';
+import 'package:garage_spare_parts_application/presentation/tools/screens/tools_list_screen.dart';
 import 'package:garage_spare_parts_application/presentation/requests/requests_home_screen.dart';
 
 class PlantHeadHomeScreen extends StatefulWidget {

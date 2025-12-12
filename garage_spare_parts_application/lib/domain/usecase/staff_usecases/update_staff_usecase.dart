@@ -6,7 +6,7 @@ class UpdateStaffUsecase {
   final StaffRepository repo;
   UpdateStaffUsecase(this.repo);
 
-  Future<Either<Failure, String>> call(String id, Map<String, dynamic> body) {
+  Future<Either<Failure, String>> call(int id, Map<String, dynamic> body) {
     return repo.updateStaff(id, body);
   }
 }

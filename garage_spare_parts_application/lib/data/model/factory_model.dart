@@ -7,10 +7,11 @@ class FactoryModel extends FactoryEntity {
     required super.city,
     required super.address,
   });
-
   factory FactoryModel.fromJson(Map<String, dynamic> json) {
     return FactoryModel(
-      id: json['id'] ?? 0,
+      id: (json['id'] is int)
+          ? json['id']
+          : int.tryParse(json['id'].toString()) ?? 0,
       factoryName: json['factoryName'] ?? "",
       city: json['city'] ?? "",
       address: json['address'] ?? "",

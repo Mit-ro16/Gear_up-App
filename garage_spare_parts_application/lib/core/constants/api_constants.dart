@@ -46,4 +46,5 @@ class ApiConstants {
 
   //!PROFILE
   static const String updateProfile = "/api/users/profile/update/{id}";
+  static const String logout = "/api/auth/logout";
 }

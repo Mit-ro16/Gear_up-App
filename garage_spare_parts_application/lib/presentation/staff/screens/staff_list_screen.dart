@@ -8,9 +8,7 @@ import 'package:garage_spare_parts_application/presentation/staff/bloc/staff_blo
 import 'package:garage_spare_parts_application/presentation/staff/bloc/staff_event.dart';
 import 'package:garage_spare_parts_application/presentation/staff/bloc/staff_state.dart';
 
-
 class StaffListScreen extends StatefulWidget {
-
   const StaffListScreen({super.key, required this.category});
   final String category;
 
@@ -26,7 +24,7 @@ class _StaffListScreenState extends State<StaffListScreen> {
       case "Plant Head":
         return "PLANT_HEAD";
       case "Chief":
-        return "CHIEF";
+        return "CHIEF_SUPERVISOR";
       case "Workers":
         return "WORKER";
       case "Central Offices":
@@ -54,7 +52,6 @@ class _StaffListScreenState extends State<StaffListScreen> {
 
         body: Column(
           children: [
-          
             Padding(
               padding: const EdgeInsets.all(16),
               child: TextField(
@@ -73,7 +70,7 @@ class _StaffListScreenState extends State<StaffListScreen> {
                   if (value.isEmpty) {
                     bloc.add(FetchStaff(role));
                   } else {
-                    bloc.add(SearchStaffEvent(value, role)); 
+                    bloc.add(SearchStaffEvent(value, role));
                   }
                 },
               ),
@@ -113,30 +110,25 @@ class _StaffListScreenState extends State<StaffListScreen> {
                   return const SizedBox();
                 },
               ),
-            ),  
-             
+            ),
           ],
-          
         ),
         floatingActionButton: FloatingActionButton.extended(
-  backgroundColor: const Color.fromARGB(255, 3, 53, 97),
-  icon: const Icon(Icons.add, color: Colors.white),
-  label: const Text("Add Staff", style: TextStyle(color: Colors.white)),
-  onPressed: () async {
-    final role = _mapCategoryToRole(widget.category);
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => AddStaffForm(role: role),
-      ),
-    );
+          backgroundColor: const Color.fromARGB(255, 3, 53, 97),
+          icon: const Icon(Icons.add, color: Colors.white),
+          label: const Text("Add Staff", style: TextStyle(color: Colors.white)),
+          onPressed: () async {
+            final role = _mapCategoryToRole(widget.category);
+            final result = await Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => AddStaffForm(role: role)),
+            );
 
-    if (result == true && context.mounted) {
-      context.read<StaffBloc>().add(FetchStaff(role));
-    }
-  },
-),
-
+            if (result == true && context.mounted) {
+              context.read<StaffBloc>().add(FetchStaff(role));
+            }
+          },
+        ),
       ),
     );
   }

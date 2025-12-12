@@ -5,9 +5,9 @@ import 'package:garage_spare_parts_application/data/model/staff_model.dart';
 import 'package:garage_spare_parts_application/domain/repository/staff_repository.dart';
 
 class StaffRepositoryImpl implements StaffRepository {
+  final StaffRemoteDataSourceImpl remote;
 
   StaffRepositoryImpl(this.remote);
-  final StaffRemoteDataSource remote;
 
   @override
   Future<Either<Failure, List<StaffModel>>> getAllStaff(String role) {
@@ -20,16 +20,16 @@ class StaffRepositoryImpl implements StaffRepository {
   }
 
   @override
-  Future<Either<Failure, String>> deleteStaff(String id) {
+  Future<Either<Failure, String>> deleteStaff(int id) {
     return remote.deleteStaff(id);
   }
 
   @override
-  Future<Either<Failure, String>> updateStaff(String id, Map<String, dynamic> body) {
+  Future<Either<Failure, String>> updateStaff(int id, Map<String, dynamic> body) {
     return remote.updateStaff(id, body);
   }
 
-   @override
+  @override
   Future<Either<Failure, String>> addStaff(Map<String, dynamic> body) {
     return remote.addStaff(body);
   }

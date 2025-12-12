@@ -2,8 +2,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:garage_spare_parts_application/core/di/di.dart';
-import 'package:garage_spare_parts_application/domain/usecase/staff_usecases/add_staff_usecase.dart';
 import 'package:garage_spare_parts_application/core/network/failure.dart';
+import 'package:garage_spare_parts_application/core/utils/validators.dart';
+import 'package:garage_spare_parts_application/domain/usecase/staff_usecases/add_staff_usecase.dart';
 
 class AddStaffForm extends StatefulWidget {
   final String role;
@@ -16,6 +17,7 @@ class AddStaffForm extends StatefulWidget {
 
 class _AddStaffFormState extends State<AddStaffForm> {
   final _formKey = GlobalKey<FormState>();
+
   final _fullNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _cityController = TextEditingController();
@@ -25,8 +27,6 @@ class _AddStaffFormState extends State<AddStaffForm> {
 
   File? _profileImage;
   bool isLoading = false;
-
-  final _emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
@@ -57,14 +57,12 @@ class _AddStaffFormState extends State<AddStaffForm> {
 
     result.fold(
       (Failure failure) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text("Error: ${failure.message}")));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text("Error: ${failure.message}")));
       },
       (String message) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(message)));
         Navigator.pop(context, true);
       },
     );
@@ -90,15 +88,14 @@ class _AddStaffFormState extends State<AddStaffForm> {
           key: _formKey,
           child: Column(
             children: [
-             
+            
               GestureDetector(
                 onTap: _pickImage,
                 child: CircleAvatar(
                   radius: 50,
                   backgroundColor: const Color.fromARGB(255, 3, 53, 97),
-                  backgroundImage: _profileImage != null
-                      ? FileImage(_profileImage!)
-                      : null,
+                  backgroundImage:
+                      _profileImage != null ? FileImage(_profileImage!) : null,
                   child: _profileImage == null
                       ? const Icon(Icons.person, color: Colors.white, size: 50)
                       : null,
@@ -106,12 +103,49 @@ class _AddStaffFormState extends State<AddStaffForm> {
               ),
               const SizedBox(height: 20),
 
-              _buildTextField(_fullNameController, "Full Name"),
+            
+
+              _buildTextField(
+                controller: _fullNameController,
+                label: "Full Name",
+                validator: AppValidators.factoryName, 
+              ),
+
               _buildEmailField(_emailController),
-              _buildTextField(_cityController, "City"),
-              _buildTextField(_addressController, "Address"),
-              _buildTextField(_factoryController, "Assigned Factory"),
-              _buildTextField(_bayController, "Assigned Bay"),
+
+              _buildTextField(
+                controller: _cityController,
+                label: "City",
+                validator: AppValidators.city,
+              ),
+
+              _buildTextField(
+                controller: _addressController,
+                label: "Address",
+                validator: AppValidators.address,
+              ),
+
+              _buildTextField(
+                controller: _factoryController,
+                label: "Assigned Factory",
+                validator: AppValidators.factoryName,
+              ),
+
+              _buildTextField(
+                controller: _bayController,
+                label: "Assigned Bay",
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return "Enter Assigned Bay";
+                  }
+                  final regex = RegExp(r"^[a-zA-Z0-9 ]+$");
+                  if (!regex.hasMatch(value.trim())) {
+                    return "Bay should be alphanumeric only";
+                  }
+                  return null;
+                },
+              ),
+
               const SizedBox(height: 30),
 
               isLoading
@@ -121,9 +155,7 @@ class _AddStaffFormState extends State<AddStaffForm> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color.fromARGB(255, 3, 53, 97),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 40,
-                          vertical: 14,
-                        ),
+                            horizontal: 40, vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -141,36 +173,37 @@ class _AddStaffFormState extends State<AddStaffForm> {
     );
   }
 
-  Widget _buildTextField(TextEditingController controller, String label) {
+  
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String label,
+    required String? Function(String?) validator,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
+        validator: validator,
         decoration: InputDecoration(
           labelText: label,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        validator: (value) =>
-            value == null || value.isEmpty ? "Enter $label" : null,
       ),
     );
   }
 
+ 
   Widget _buildEmailField(TextEditingController controller) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
+        validator: AppValidators.email,
         keyboardType: TextInputType.emailAddress,
         decoration: InputDecoration(
           labelText: "Email",
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        validator: (value) {
-          if (value == null || value.isEmpty) return "Enter Email";
-          if (!_emailRegex.hasMatch(value)) return "Enter a valid Email";
-          return null;
-        },
       ),
     );
   }

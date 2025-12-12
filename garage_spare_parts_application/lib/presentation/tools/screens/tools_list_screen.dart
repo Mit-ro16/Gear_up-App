@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/tools_bloc/tools_bloc.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/tools_bloc/tools_event.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/tools_bloc/tools_state.dart';
-import 'package:garage_spare_parts_application/presentation/inventory/tools/widgets/tools_widgets/tool_card_widget.dart';
+import 'package:garage_spare_parts_application/presentation/tools/tools_bloc/tools_bloc.dart';
+import 'package:garage_spare_parts_application/presentation/tools/tools_bloc/tools_event.dart';
+import 'package:garage_spare_parts_application/presentation/tools/tools_bloc/tools_state.dart';
+import 'package:garage_spare_parts_application/presentation/tools/widgets/tools_widgets/tool_card_widget.dart';
 import 'package:get_it/get_it.dart';
 
 import 'add_tool_screen.dart';
